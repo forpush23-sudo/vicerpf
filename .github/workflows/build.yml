@@ -1,0 +1,12 @@
+name: build-windows
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release --bin vicerpf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vicerpf-windows
+          path: target/release/vicerpf.exe
